@@ -1,5 +1,6 @@
 from mecha import Mecha
-from dataclass import dataclass
+
+mecha = ctx.inject(Mecha)
 
 def ResourceLocation(resource_location):
     return mecha.parse(resource_location, using="resource_location")
