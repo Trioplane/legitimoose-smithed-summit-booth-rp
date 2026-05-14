@@ -1,0 +1,27 @@
+{
+    "author": "@trplnr, @alixindriaone, @legitimoose, @arvelyx, @polishkrowa, @mmmmmaaaaaxxxxx, @cjf2, all on Discord",
+    "name": "Legitimoose Smithed Summit Booth",
+    "description": "Resource pack for the Legitimoose Smithed Summit Booth",
+    "version": "1.0.0",
+    "minecraft": "26.1",
+    "data_pack": {
+        "load": ["src"],
+        "min_format": [101,0],
+        "max_format": [101,0]
+    },
+    "resource_pack": {
+        "load": ["src"],
+        "min_format": [101,0],
+        "max_format": [101,0]
+    },
+    "pipeline": ["mecha"],
+    "require": [
+        "bolt"
+    ],
+    "meta": {
+        "bolt": {
+            "entrypoint": "legitimoose:*"
+        }
+    },
+    "output": "build"
+}

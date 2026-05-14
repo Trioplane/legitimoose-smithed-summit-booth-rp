@@ -1,0 +1,19 @@
+from legitimoose:main import ResourceLocation
+
+def BasicItemModel(resource_location, shade=True):
+    item_definition = {
+        "model": {
+            "type": "model",
+            "model": f"{resource_location.namespace}:item/{resource_location.path}",
+        }
+    }
+
+    if not shade:
+        item_definition["model"]["tints"] = [{
+            "type": "constant",
+            "value": 66046
+        }]
+
+    item_model f"{resource_location.namespace}:{resource_location.path}" item_definition
+
+BasicItemModel("legitimoose:neon_light", shade=False)
