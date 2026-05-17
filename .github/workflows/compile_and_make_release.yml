@@ -1,0 +1,40 @@
+name: compile and make release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Set up Python 3.14
+      uses: actions/setup-python@v3
+      with:
+        python-version: "3.14"
+
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+
+    - name: Build with beet
+      run: beet build
+
+    - name: Zip build output
+      run: |
+        BUILD_DIR=$(ls -d build/legitimoose_smithed_summit_booth_*_resource_pack/)
+        VERSION=${GITHUB_REF_NAME}
+        zip -r "legitimoose_smithed_summit_booth_${VERSION}_resource_pack.zip" "$BUILD_DIR"
+
+    - name: Create GitHub Release
+      uses: softprops/action-gh-release@v2
+      with:
+        files: legitimoose_smithed_summit_booth_${{ github.ref_name }}_resource_pack.zip
