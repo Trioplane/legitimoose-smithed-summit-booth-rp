@@ -32,7 +32,8 @@ jobs:
       run: |
         BUILD_DIR=$(ls -d build/legitimoose_smithed_summit_booth_*_resource_pack/)
         VERSION=${GITHUB_REF_NAME}
-        zip -r "legitimoose_smithed_summit_booth_${VERSION}_resource_pack.zip" "$BUILD_DIR"
+        cd "$BUILD_DIR"
+        zip -r "../../legitimoose_smithed_summit_booth_${VERSION}_resource_pack.zip" .
 
     - name: Create GitHub Release
       uses: softprops/action-gh-release@v2
