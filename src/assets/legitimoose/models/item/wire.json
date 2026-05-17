@@ -1,0 +1,20 @@
+{
+	"format_version": "1.21.11",
+	"credit": "Made with Blockbench",
+	"ambientocclusion": false,
+	"textures": {
+		"0": "legitimoose:item/wire",
+		"particle": "legitimoose:item/wire"
+	},
+	"elements": [
+		{
+			"from": [7.5, 8, 7],
+			"to": [8.5, 8, 9],
+			"rotation": {"angle": 0, "axis": "y", "origin": [6.5, 8, 7]},
+			"faces": {
+				"up": {"uv": [1, 2, 0, 0], "texture": "#0", "tintindex": 0},
+				"down": {"uv": [2, 0, 1, 2], "texture": "#0", "tintindex": 0}
+			}
+		}
+	]
+}

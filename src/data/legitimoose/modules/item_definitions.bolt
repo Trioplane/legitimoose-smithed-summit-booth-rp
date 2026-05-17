@@ -20,4 +20,38 @@ def BasicItemModel(resource_location, shade=True):
 
     item_model f"{namespace}:{path}" item_definition
 
+def ExtrudedTextureModel(resource_location, shade):
+    _resource_location = ResourceLocation(resource_location)
+    namespace = _resource_location.namespace
+    path = _resource_location.path
+
+    model f"{namespace}:item/{path}" {
+        "parent": "minecraft:item/generated",
+        "textures": {
+            "layer0": f"{namespace}:item/{path}"
+        }
+    }
+
+    item_definition = {
+        "model": {
+            "type": "model",
+            "model": f"{namespace}:item/{path}",
+        }
+    }
+
+    if not shade:
+        item_definition["model"]["tints"] = [{
+            "type": "constant",
+            "value": 66046
+        }]
+
+    item_model f"{namespace}:{path}" item_definition
+
 BasicItemModel("legitimoose:neon_light", shade=False)
+BasicItemModel("legitimoose:computer", shade=False)
+BasicItemModel("legitimoose:keyboard", shade=False)
+BasicItemModel("legitimoose:mouse", shade=False)
+BasicItemModel("legitimoose:wire", shade=False)
+BasicItemModel("legitimoose:amethyst_reef", shade=False)
+BasicItemModel("legitimoose:golden_reef", shade=False)
+ExtrudedTextureModel("legitimoose:legitimoose_wordmark", shade=False)
