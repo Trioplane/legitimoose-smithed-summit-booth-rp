@@ -20,7 +20,7 @@ def BasicItemDefinition(resource_location, shade=True):
 
     item_model f"{namespace}:{path}" item_definition
 
-def ExtrudedTextureModel(resource_location, shade):
+def ExtrudedTextureModel(resource_location):
     _resource_location = ResourceLocation(resource_location)
     namespace = _resource_location.namespace
     path = _resource_location.path
@@ -40,4 +40,10 @@ BasicItemDefinition("legitimoose:wire", shade=False)
 BasicItemDefinition("legitimoose:amethyst_reef", shade=False)
 BasicItemDefinition("legitimoose:golden_reef", shade=False)
 ExtrudedTextureModel("legitimoose:legitimoose_wordmark")
+ExtrudedTextureModel("legitimoose:legitimoose_wordmark_left")
+ExtrudedTextureModel("legitimoose:legitimoose_wordmark_right")
+ExtrudedTextureModel("legitimoose:legitimoose_logo")
 BasicItemDefinition("legitimoose:legitimoose_wordmark", shade=False)
+BasicItemDefinition("legitimoose:legitimoose_wordmark_left", shade=False)
+BasicItemDefinition("legitimoose:legitimoose_wordmark_right", shade=False)
+BasicItemDefinition("legitimoose:legitimoose_logo", shade=False)
