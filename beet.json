@@ -2,7 +2,7 @@
     "author": "@trplnr, @alixindriaone, @legitimoose, @arvelyx, @polishkrowa, @mmmmmaaaaaxxxxx, @cjf2, all on Discord",
     "name": "Legitimoose Smithed Summit Booth",
     "description": "Resource pack for the Legitimoose Smithed Summit Booth",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "minecraft": "26.1",
     "data_pack": {
         "load": ["src"],
