@@ -28,12 +28,12 @@ jobs:
       run: |
         echo '${{ steps.beet.outputs.data-packs }}' | jq -r '.[]' | while read dir; do
           name=$(basename "$dir")
-          zip -r "${name}.zip" "$dir"
+          (cd "$dir" && zip -r "${GITHUB_WORKSPACE}/${name}.zip" .)
         done
           
         echo '${{ steps.beet.outputs.resource-packs }}' | jq -r '.[]' | while read dir; do
           name=$(basename "$dir")
-          zip -r "${name}.zip" "$dir"
+          (cd "$dir" && zip -r "${GITHUB_WORKSPACE}/${name}.zip" .)
         done
           
     - name: Create GitHub Release
