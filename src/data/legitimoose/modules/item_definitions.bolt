@@ -51,6 +51,9 @@ BasicItemDefinition("legitimoose:moon", shade=False)
 BasicItemDefinition("legitimoose:sky", shade=False)
 BasicItemDefinition("legitimoose:screen_projector", shade=False)
 BasicItemDefinition("legitimoose:projected_screen", shade=False)
+BasicItemDefinition("legitimoose:legiticotan", shade=False)
+BasicItemDefinition("legitimoose:legitimoose_sticker", shade=False)
+BasicItemDefinition("legitimoose:reef_sticker", shade=False)
 
 # cla awards
 BasicItemDefinition("legitimoose:cla/woty", shade=False)
