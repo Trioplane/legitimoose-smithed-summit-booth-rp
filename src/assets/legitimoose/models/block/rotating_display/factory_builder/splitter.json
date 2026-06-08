@@ -1,0 +1,11 @@
+{
+    "parent": "legitimoose:block/rotating_display/factory_builder/cube_cull",
+    "textures": {
+        "top": "legitimoose:block/rotating_display/factory_builder/splitter_up",
+        "bottom": "legitimoose:block/rotating_display/factory_builder/splitter_down",
+        "north": "legitimoose:block/rotating_display/factory_builder/splitter_front",
+        "east": "legitimoose:block/rotating_display/factory_builder/splitter_side",
+        "west": "legitimoose:block/rotating_display/factory_builder/splitter_side",
+        "south": "legitimoose:block/rotating_display/factory_builder/splitter_front"
+    }
+}

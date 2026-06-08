@@ -1,0 +1,9 @@
+{
+  "parent": "legitimoose:item/cla/reef_template",
+  "textures": {
+    "material": "legitimoose:item/amethyst_reef",
+    "face": "legitimoose:item/cla/amethyst_reef_face",
+    "winner_name": "legitimoose:item/cla/battle_train",
+    "category_name": "legitimoose:item/cla/woty"
+  }
+}

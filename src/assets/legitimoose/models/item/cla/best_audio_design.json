@@ -1,0 +1,9 @@
+{
+  "parent": "legitimoose:item/cla/reef_template",
+  "textures": {
+    "material": "legitimoose:item/cla/silver_reef",
+    "face": "legitimoose:item/cla/silver_reef_face",
+    "winner_name": "legitimoose:item/cla/battle_train",
+    "category_name": "legitimoose:item/cla/best_audio_design"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "parent": "legitimoose:item/cla/reef_template",
+  "textures": {
+    "material": "legitimoose:item/cla/golden_reef",
+    "face": "legitimoose:item/cla/golden_reef_face",
+    "winner_name": "legitimoose:item/cla/factorybuilder",
+    "category_name": "legitimoose:item/cla/best_simulator"
+  }
+}

@@ -1,6 +1,6 @@
 from legitimoose:main import ResourceLocation
 
-def BasicItemDefinition(resource_location, shade=True):
+def BasicItemDefinition(resource_location, model=None, shade=True):
     _resource_location = ResourceLocation(resource_location)
     namespace = _resource_location.namespace
     path = _resource_location.path
@@ -11,6 +11,9 @@ def BasicItemDefinition(resource_location, shade=True):
             "model": f"{namespace}:item/{path}",
         }
     }
+
+    if model is not None:
+        item_definition["model"]["model"] = model
 
     if not shade:
         item_definition["model"]["tints"] = [{
@@ -46,3 +49,20 @@ BasicItemDefinition("legitimoose:legitimoose_logo", shade=False)
 BasicItemDefinition("legitimoose:window_lettering", shade=False)
 BasicItemDefinition("legitimoose:moon", shade=False)
 BasicItemDefinition("legitimoose:sky", shade=False)
+BasicItemDefinition("legitimoose:screen_projector", shade=False)
+BasicItemDefinition("legitimoose:projected_screen", shade=False)
+
+# cla awards
+BasicItemDefinition("legitimoose:cla/woty", shade=False)
+BasicItemDefinition("legitimoose:cla/best_simulator", shade=False)
+BasicItemDefinition("legitimoose:cla/best_audio_design", shade=False)
+
+# rotating_display/factory_builder
+BasicItemDefinition("legitimoose:rotating_display/factory_builder/blast_furnace", model="legitimoose:block/rotating_display/factory_builder/blast_furnace")
+BasicItemDefinition("legitimoose:rotating_display/factory_builder/chute", model="legitimoose:block/rotating_display/factory_builder/chute")
+BasicItemDefinition("legitimoose:rotating_display/factory_builder/crafter_3", model="legitimoose:block/rotating_display/factory_builder/crafter_3")
+BasicItemDefinition("legitimoose:rotating_display/factory_builder/crusher", model="legitimoose:block/rotating_display/factory_builder/crusher")
+BasicItemDefinition("legitimoose:rotating_display/factory_builder/elevator", model="legitimoose:block/rotating_display/factory_builder/elevator")
+BasicItemDefinition("legitimoose:rotating_display/factory_builder/iron", model="legitimoose:block/rotating_display/factory_builder/iron")
+BasicItemDefinition("legitimoose:rotating_display/factory_builder/splitter", model="legitimoose:block/rotating_display/factory_builder/splitter")
+BasicItemDefinition("legitimoose:rotating_display/factory_builder/stone", model="legitimoose:block/rotating_display/factory_builder/stone")
