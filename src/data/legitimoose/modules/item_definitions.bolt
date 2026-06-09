@@ -35,7 +35,44 @@ def ExtrudedTextureModel(resource_location):
         }
     }
 
-BasicItemDefinition("legitimoose:neon_light", shade=False)
+item_model legitimoose:neon_light {
+    "model": {
+        "type": "minecraft:range_dispatch",
+        "property": "minecraft:time",
+        "source": "daytime",
+        "wobble": false,
+        "entries": [
+            {
+                "threshold": 0,
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "legitimoose:item/neon_light/off"
+                }
+            },
+            {
+                "threshold": 0.525,
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "legitimoose:item/neon_light/on",
+                    "tints": [
+                        {
+                            "type": "minecraft:constant",
+                            "value": 66046
+                        }
+                    ]
+                }
+            },
+            {
+                "threshold": 0.975,
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "legitimoose:item/neon_light/off"
+                }
+            }
+        ]
+    }
+}
+
 BasicItemDefinition("legitimoose:computer", shade=False)
 BasicItemDefinition("legitimoose:keyboard", shade=False)
 BasicItemDefinition("legitimoose:mouse", shade=False)
