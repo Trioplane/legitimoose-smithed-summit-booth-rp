@@ -50,7 +50,7 @@ item_model legitimoose:neon_light {
                 }
             },
             {
-                "threshold": 0.525,
+                "threshold": 0.252,
                 "model": {
                     "type": "minecraft:model",
                     "model": "legitimoose:item/neon_light/on",
@@ -63,7 +63,7 @@ item_model legitimoose:neon_light {
                 }
             },
             {
-                "threshold": 0.975,
+                "threshold": 0.727,
                 "model": {
                     "type": "minecraft:model",
                     "model": "legitimoose:item/neon_light/off"
