@@ -1,0 +1,6 @@
+{
+    "parent": "legitimoose:item/axiom_arrow_gizmo_template",
+    "textures": {
+        "color": "legitimoose:item/axiom_arrow_gizmo_blue"
+    }
+}
