@@ -1,19 +1,6 @@
 {
-	"format_version": "1.21.11",
-	"credit": "Made with Blockbench",
-	"ambientocclusion": false,
+	"parent": "legitimoose:item/sticker_base",
 	"textures": {
-		"0": "legitimoose:item/reef_sticker",
-		"particle": "legitimoose:item/reef_sticker"
-	},
-	"elements": [
-		{
-			"from": [0, 0, 8],
-			"to": [16, 16, 8],
-			"rotation": {"angle": 0, "axis": "y", "origin": [0, 0, 8]},
-			"faces": {
-				"north": {"uv": [0, 0, 16, 16], "texture": "#0"}
-			}
-		}
-	]
+		"sticker": "legitimoose:item/reef_sticker"
+	}
 }

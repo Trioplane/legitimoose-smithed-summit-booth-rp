@@ -1,0 +1,6 @@
+{
+	"parent": "legitimoose:item/sticker_base",
+	"textures": {
+		"sticker": "legitimoose:item/the_code_is_load_sticker"
+	}
+}

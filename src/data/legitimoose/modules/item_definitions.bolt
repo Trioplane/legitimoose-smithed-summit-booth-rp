@@ -95,8 +95,14 @@ BasicItemDefinition("legitimoose:axiom_arrow_gizmo_green", shade=False)
 BasicItemDefinition("legitimoose:axiom_arrow_gizmo_blue", shade=False)
 
 # stickers
-BasicItemDefinition("legitimoose:legitimoose_sticker", shade=False)
 BasicItemDefinition("legitimoose:reef_sticker", shade=False)
+BasicItemDefinition("legitimoose:legitimoose_sticker", shade=False)
+BasicItemDefinition("legitimoose:legitilockers_sticker", shade=False)
+BasicItemDefinition("legitimoose:brick_wall_sticker", shade=False)
+BasicItemDefinition("legitimoose:the_code_is_load_sticker", shade=False)
+
+# balloons
+BasicItemDefinition("legitimoose:moose_balloon", shade=False)
 
 # cla awards
 BasicItemDefinition("legitimoose:cla/woty", shade=False)
