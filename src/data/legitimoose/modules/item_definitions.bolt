@@ -1,6 +1,14 @@
 from legitimoose:main import ResourceLocation
+from dataclasses import dataclass, field, asdict
 
-def BasicItemDefinition(resource_location, model=None, shade=True):
+@dataclass
+class Transformation:
+    translation: tuple[float, float, float] = (0,0,0)
+    scale: tuple[float, float, float] = (1,1,1)
+    left_rotation: tuple[float, float, float, float] = (0,0,0,1)
+    right_rotation: tuple[float, float, float, float] = (0,0,0,1)
+
+def BasicItemDefinition(resource_location, model=None, shade=False, transformation=None):
     _resource_location = ResourceLocation(resource_location)
     namespace = _resource_location.namespace
     path = _resource_location.path
@@ -9,7 +17,7 @@ def BasicItemDefinition(resource_location, model=None, shade=True):
         "model": {
             "type": "model",
             "model": f"{namespace}:item/{path}",
-        }
+        },
     }
 
     if model is not None:
@@ -20,6 +28,9 @@ def BasicItemDefinition(resource_location, model=None, shade=True):
             "type": "constant",
             "value": 66046
         }]
+
+    if transformation is not None:
+        item_definition["model"]["transformation"] = asdict(Transformation(**transformation))
 
     item_model f"{namespace}:{path}" item_definition
 
@@ -73,48 +84,52 @@ item_model legitimoose:neon_light {
     }
 }
 
-BasicItemDefinition("legitimoose:computer", shade=False)
-BasicItemDefinition("legitimoose:keyboard", shade=False)
-BasicItemDefinition("legitimoose:mouse", shade=False)
-BasicItemDefinition("legitimoose:wire", shade=False)
-BasicItemDefinition("legitimoose:amethyst_reef", shade=False)
-BasicItemDefinition("legitimoose:golden_reef", shade=False)
-BasicItemDefinition("legitimoose:legitimoose_wordmark", shade=False)
-BasicItemDefinition("legitimoose:legitimoose_wordmark_moose_only", shade=False)
-BasicItemDefinition("legitimoose:legitimoose_wordmark_com_only", shade=False)
-BasicItemDefinition("legitimoose:legitimoose_logo", shade=False)
-BasicItemDefinition("legitimoose:window_lettering", shade=False)
-BasicItemDefinition("legitimoose:moon", shade=False)
-BasicItemDefinition("legitimoose:sky", shade=False)
-BasicItemDefinition("legitimoose:screen_projector", shade=False)
-BasicItemDefinition("legitimoose:projected_screen", shade=False)
-BasicItemDefinition("legitimoose:legiticotan", shade=False)
-BasicItemDefinition("legitimoose:axiom_highlight_box", shade=False)
-BasicItemDefinition("legitimoose:axiom_arrow_gizmo_red", shade=False)
-BasicItemDefinition("legitimoose:axiom_arrow_gizmo_green", shade=False)
-BasicItemDefinition("legitimoose:axiom_arrow_gizmo_blue", shade=False)
+BasicItemDefinition("legitimoose:computer")
+BasicItemDefinition("legitimoose:keyboard")
+BasicItemDefinition("legitimoose:mouse")
+BasicItemDefinition("legitimoose:wire")
+BasicItemDefinition("legitimoose:amethyst_reef")
+BasicItemDefinition("legitimoose:golden_reef")
+BasicItemDefinition("legitimoose:legitimoose_wordmark")
+BasicItemDefinition("legitimoose:legitimoose_wordmark_moose_only")
+BasicItemDefinition("legitimoose:legitimoose_wordmark_com_only")
+BasicItemDefinition("legitimoose:legitimoose_logo")
+BasicItemDefinition("legitimoose:window_lettering")
+BasicItemDefinition("legitimoose:moon")
+BasicItemDefinition("legitimoose:sky")
+BasicItemDefinition("legitimoose:screen_projector")
+BasicItemDefinition("legitimoose:projected_screen")
+BasicItemDefinition("legitimoose:legiticotan")
+BasicItemDefinition("legitimoose:axiom_highlight_box")
+BasicItemDefinition("legitimoose:axiom_arrow_gizmo_red")
+BasicItemDefinition("legitimoose:axiom_arrow_gizmo_green")
+BasicItemDefinition("legitimoose:axiom_arrow_gizmo_blue")
+BasicItemDefinition("legitimoose:silly_wiggly_frame", transformation={"scale": [2,2,2], "translation": [-0.5, -1, -0.5]})
+BasicItemDefinition("legitimoose:hall_of_jame/blocks_per_hour", transformation={"scale": [3,3,1], "translation": [-1, -1, 0]})
+BasicItemDefinition("legitimoose:hall_of_jame/ponder", transformation={"scale": [3,3,1], "translation": [-1, -1, 0]})
+BasicItemDefinition("legitimoose:hall_of_jame/mass_failure", transformation={"scale": [3,3,1], "translation": [-1, -1, 0]})
 
 # stickers
-BasicItemDefinition("legitimoose:reef_sticker", shade=False)
-BasicItemDefinition("legitimoose:legitimoose_sticker", shade=False)
-BasicItemDefinition("legitimoose:legitilockers_sticker", shade=False)
-BasicItemDefinition("legitimoose:brick_wall_sticker", shade=False)
-BasicItemDefinition("legitimoose:the_code_is_load_sticker", shade=False)
+BasicItemDefinition("legitimoose:reef_sticker")
+BasicItemDefinition("legitimoose:legitimoose_sticker")
+BasicItemDefinition("legitimoose:legitilockers_sticker")
+BasicItemDefinition("legitimoose:brick_wall_sticker")
+BasicItemDefinition("legitimoose:the_code_is_load_sticker")
 
 # balloons
-BasicItemDefinition("legitimoose:moose_balloon", shade=False)
+BasicItemDefinition("legitimoose:moose_balloon")
 
 # cla awards
-BasicItemDefinition("legitimoose:cla/woty", shade=False)
-BasicItemDefinition("legitimoose:cla/best_simulator", shade=False)
-BasicItemDefinition("legitimoose:cla/best_audio_design", shade=False)
+BasicItemDefinition("legitimoose:cla/woty")
+BasicItemDefinition("legitimoose:cla/best_simulator")
+BasicItemDefinition("legitimoose:cla/best_audio_design")
 
 # rotating_display/factory_builder
-BasicItemDefinition("legitimoose:rotating_display/factory_builder/blast_furnace", model="legitimoose:block/rotating_display/factory_builder/blast_furnace")
-BasicItemDefinition("legitimoose:rotating_display/factory_builder/chute", model="legitimoose:block/rotating_display/factory_builder/chute")
-BasicItemDefinition("legitimoose:rotating_display/factory_builder/crafter_3", model="legitimoose:block/rotating_display/factory_builder/crafter_3")
-BasicItemDefinition("legitimoose:rotating_display/factory_builder/crusher", model="legitimoose:block/rotating_display/factory_builder/crusher")
-BasicItemDefinition("legitimoose:rotating_display/factory_builder/elevator", model="legitimoose:block/rotating_display/factory_builder/elevator")
-BasicItemDefinition("legitimoose:rotating_display/factory_builder/iron", model="legitimoose:block/rotating_display/factory_builder/iron")
-BasicItemDefinition("legitimoose:rotating_display/factory_builder/splitter", model="legitimoose:block/rotating_display/factory_builder/splitter")
-BasicItemDefinition("legitimoose:rotating_display/factory_builder/stone", model="legitimoose:block/rotating_display/factory_builder/stone")
+BasicItemDefinition("legitimoose:rotating_display/factory_builder/blast_furnace", model="legitimoose:block/rotating_display/factory_builder/blast_furnace", shade=True)
+BasicItemDefinition("legitimoose:rotating_display/factory_builder/chute", model="legitimoose:block/rotating_display/factory_builder/chute", shade=True)
+BasicItemDefinition("legitimoose:rotating_display/factory_builder/crafter_3", model="legitimoose:block/rotating_display/factory_builder/crafter_3", shade=True)
+BasicItemDefinition("legitimoose:rotating_display/factory_builder/crusher", model="legitimoose:block/rotating_display/factory_builder/crusher", shade=True)
+BasicItemDefinition("legitimoose:rotating_display/factory_builder/elevator", model="legitimoose:block/rotating_display/factory_builder/elevator", shade=True)
+BasicItemDefinition("legitimoose:rotating_display/factory_builder/iron", model="legitimoose:block/rotating_display/factory_builder/iron", shade=True)
+BasicItemDefinition("legitimoose:rotating_display/factory_builder/splitter", model="legitimoose:block/rotating_display/factory_builder/splitter", shade=True)
+BasicItemDefinition("legitimoose:rotating_display/factory_builder/stone", model="legitimoose:block/rotating_display/factory_builder/stone", shade=True)

@@ -1,0 +1,6 @@
+{
+	"parent": "legitimoose:item/flat_base",
+	"textures": {
+		"image": "legitimoose:item/hall_of_jame/ponder"
+	}
+}

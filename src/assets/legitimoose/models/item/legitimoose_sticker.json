@@ -1,6 +1,6 @@
 {
-	"parent": "legitimoose:item/sticker_base",
+	"parent": "legitimoose:item/flat_base",
 	"textures": {
-		"sticker": "legitimoose:item/legitimoose_sticker"
+		"image": "legitimoose:item/legitimoose_sticker"
 	}
 }

@@ -1,6 +1,6 @@
 {
-	"parent": "legitimoose:item/sticker_base",
+	"parent": "legitimoose:item/flat_base",
 	"textures": {
-		"sticker": "legitimoose:item/brick_wall_sticker"
+		"image": "legitimoose:item/brick_wall_sticker"
 	}
 }

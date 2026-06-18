@@ -3,7 +3,7 @@
 	"credit": "Made with Blockbench",
 	"ambientocclusion": false,
 	"textures": {
-		"particle": "#sticker"
+		"particle": "#image"
 	},
 	"elements": [
 		{
@@ -11,7 +11,7 @@
 			"to": [16, 16, 8],
 			"rotation": {"angle": 0, "axis": "y", "origin": [0, 0, 8]},
 			"faces": {
-				"north": {"uv": [0, 0, 16, 16], "texture": "#sticker"}
+				"north": {"uv": [0, 0, 16, 16], "texture": "#image", "tintindex": 0}
 			}
 		}
 	]
