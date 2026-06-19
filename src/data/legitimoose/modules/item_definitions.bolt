@@ -191,6 +191,8 @@ BasicItemDefinition("legitimoose:silly_wiggly_frame", transformation={"scale": [
 BasicItemDefinition("legitimoose:hall_of_jame/blocks_per_hour", transformation={"scale": [3,3,1], "translation": [-1, -1, 0]}).category("props")
 BasicItemDefinition("legitimoose:hall_of_jame/ponder", transformation={"scale": [3,3,1], "translation": [-1, -1, 0]}).category("props")
 BasicItemDefinition("legitimoose:hall_of_jame/mass_failure", transformation={"scale": [3,3,1], "translation": [-1, -1, 0]}).category("props")
+BasicItemDefinition("legitimoose:super_soaker_base").category("props")
+BasicItemDefinition("legitimoose:super_soaker_top").category("props")
 
 # stickers
 BasicItemDefinition("legitimoose:reef_sticker").category("collectibles")
@@ -206,10 +208,6 @@ BasicItemDefinition("legitimoose:moose_balloon").category("collectibles")
 BasicItemDefinition("legitimoose:cla/woty").category("props")
 BasicItemDefinition("legitimoose:cla/best_simulator").category("props")
 BasicItemDefinition("legitimoose:cla/best_audio_design").category("props")
-BasicItemDefinition("legitimoose:rotating_display/factory_builder/blast_furnace1", model="legitimoose:block/rotating_display/factory_builder/blast_furnace", shade=True).category("props")
-BasicItemDefinition("legitimoose:rotating_display/factory_builder/blast_furnace2", model="legitimoose:block/rotating_display/factory_builder/blast_furnace", shade=True).category("props")
-BasicItemDefinition("legitimoose:rotating_display/factory_builder/blast_furnace3", model="legitimoose:block/rotating_display/factory_builder/blast_furnace", shade=True).category("props")
-BasicItemDefinition("legitimoose:rotating_display/factory_builder/blast_furnace4", model="legitimoose:block/rotating_display/factory_builder/blast_furnace", shade=True).category("props")
 
 # rotating_display/factory_builder
 BasicItemDefinition("legitimoose:rotating_display/factory_builder/blast_furnace", model="legitimoose:block/rotating_display/factory_builder/blast_furnace", shade=True).category("diorama_assets")
@@ -220,5 +218,6 @@ BasicItemDefinition("legitimoose:rotating_display/factory_builder/elevator", mod
 BasicItemDefinition("legitimoose:rotating_display/factory_builder/iron", model="legitimoose:block/rotating_display/factory_builder/iron", shade=True).category("diorama_assets")
 BasicItemDefinition("legitimoose:rotating_display/factory_builder/splitter", model="legitimoose:block/rotating_display/factory_builder/splitter", shade=True).category("diorama_assets")
 BasicItemDefinition("legitimoose:rotating_display/factory_builder/stone", model="legitimoose:block/rotating_display/factory_builder/stone", shade=True).category("diorama_assets")
+BasicItemDefinition("legitimoose:rotating_display/dream_shift/lamp", shade=True).category("diorama_assets")
 
 build_model_chest()
