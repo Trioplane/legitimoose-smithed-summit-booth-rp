@@ -17,6 +17,11 @@ model_chest = {
         "shulker_color": "orange",
         "models": []
     },
+    "screenshots": {
+        "display_name": {"text":"Screenshots","color":"#218b2a"},
+        "shulker_color": "green",
+        "models": []
+    },
 }
 
 def build_model_chest():
@@ -128,6 +133,53 @@ class BasicItemDefinition:
     def category(self, category_id):
         model_chest[category_id].models.append(self.identifier)
 
+class ScreenshotItemDefinition:
+    def __init__(self, id: str, size: tuple[int, int], texture = None):
+        _texture = texture
+        if texture is None:
+            _texture = id
+
+        self.id = ResourceLocation(id)
+        self.texture = ResourceLocation(_texture)
+        self.size = size
+        self.full_id = f"{self.id.namespace}:{self.id.path}"
+        self.model_path = f"{self.id.namespace}:item/{self.id.path}"
+        self.texture_path = f"{self.texture.namespace}:item/{self.texture.path}"
+
+        model self.model_path ({
+            "parent": "legitimoose:item/screenshots/screenshot_base",
+        	"textures": {
+        		"image": self.texture_path,
+        	}
+        })
+
+        item_model self.full_id ({
+            "model": {
+                "type": "minecraft:model",
+                "model": self.model_path,
+                "transformation": self.calculate_transformation_matrix(),
+                "tints": [{
+                    "type": "minecraft:constant",
+                    "value": 66046
+                }]
+            }
+        })
+
+    def calculate_transformation_matrix(self):
+        offset = (
+            0.5 - self.size[0] / 32,
+            0.5 - self.size[1] / 32
+        )
+        return [
+            self.size[0], 0,            0, offset[0], 
+            0,            self.size[1], 0, offset[1], 
+            0,            0,            1,       0.5, 
+            0,            0,            0,       1
+        ]
+
+    def category(self, category_id):
+        model_chest[category_id].models.append(self.full_id)
+
 item_model legitimoose:neon_light {
     "model": {
         "type": "minecraft:range_dispatch",
@@ -218,6 +270,14 @@ BasicItemDefinition("legitimoose:rotating_display/factory_builder/elevator", mod
 BasicItemDefinition("legitimoose:rotating_display/factory_builder/iron", model="legitimoose:block/rotating_display/factory_builder/iron", shade=True).category("diorama_assets")
 BasicItemDefinition("legitimoose:rotating_display/factory_builder/splitter", model="legitimoose:block/rotating_display/factory_builder/splitter", shade=True).category("diorama_assets")
 BasicItemDefinition("legitimoose:rotating_display/factory_builder/stone", model="legitimoose:block/rotating_display/factory_builder/stone", shade=True).category("diorama_assets")
+
+# rotating_display/dream_shift
 BasicItemDefinition("legitimoose:rotating_display/dream_shift/lamp", shade=True).category("diorama_assets")
+
+# screenshots
+ScreenshotItemDefinition(id="legitimoose:screenshots/legitiawards", size=(27 * 2, 16 * 2)).category("screenshots")
+ScreenshotItemDefinition(id="legitimoose:screenshots/featured_worlds", size=(27 * 2, 16 * 2)).category("screenshots")
+ScreenshotItemDefinition(id="legitimoose:screenshots/lobby", size=(27 * 2, 16 * 2)).category("screenshots")
+ScreenshotItemDefinition(id="legitimoose:screenshots/code_server", size=(27 * 2, 16 * 2)).category("screenshots")
 
 build_model_chest()
