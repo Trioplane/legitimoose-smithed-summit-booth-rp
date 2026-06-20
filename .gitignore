@@ -2,3 +2,5 @@
 build/
 .beet_cache/
 .vscode/
+summit_emulator/
+**test*
