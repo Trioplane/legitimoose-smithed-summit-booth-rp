@@ -133,14 +133,20 @@ class BasicItemDefinition:
     def category(self, category_id):
         model_chest[category_id].models.append(self.identifier)
 
+        return self
+
 class ScreenshotItemDefinition:
-    def __init__(self, id: str, size: tuple[int, int], texture = None):
+    def __init__(self, id: str, size: tuple[int, int], texture = None, layers = None):
         _texture = texture
         if texture is None:
             _texture = id
 
+        if layers is None:
+            layers = []
+
         self.id = ResourceLocation(id)
         self.texture = ResourceLocation(_texture)
+        self.layers = layers
         self.size = size
         self.full_id = f"{self.id.namespace}:{self.id.path}"
         self.model_path = f"{self.id.namespace}:item/{self.id.path}"
@@ -153,32 +159,58 @@ class ScreenshotItemDefinition:
         	}
         })
 
-        item_model self.full_id ({
-            "model": {
+        self.composite_stack = [{
+            "type": "minecraft:model",
+            "model": self.model_path,
+            "transformation": self.calculate_transformation_matrix(),
+            "tints": [{
+                "type": "minecraft:constant",
+                "value": 66046
+            }]
+        }]
+
+        for i in range(0, len(layers)):
+            current_layer = layers[i]
+            if not isinstance(current_layer, ScreenshotItemDefinition):
+                raise TypeError(f"Expected layer {i} on {self.full_id} to be a ScreenshotItemDefinition")
+
+            self.composite_stack.append({
                 "type": "minecraft:model",
-                "model": self.model_path,
-                "transformation": self.calculate_transformation_matrix(),
+                "model": current_layer.model_path,
+                "transformation": current_layer.calculate_transformation_matrix((i+1) * 0.001),
                 "tints": [{
                     "type": "minecraft:constant",
                     "value": 66046
                 }]
+            })
+
+        item_model self.full_id ({
+            "model": {
+                "type": "minecraft:composite",
+                "models": self.composite_stack
             }
         })
+            
 
-    def calculate_transformation_matrix(self):
-        offset = (
+    def calculate_transformation_matrix(self, z_offset = 0):
+        offset = [
             0.5 - self.size[0] / 32,
-            0.5 - self.size[1] / 32
-        )
+            0.5 - self.size[1] / 32,
+            0.5
+        ]
+        offset[2] -= z_offset
+
         return [
             self.size[0], 0,            0, offset[0], 
             0,            self.size[1], 0, offset[1], 
-            0,            0,            1,       0.5, 
-            0,            0,            0,       1
+            0,            0,            1, offset[2], 
+            0,            0,            0,         1
         ]
 
     def category(self, category_id):
         model_chest[category_id].models.append(self.full_id)
+
+        return self
 
 item_model legitimoose:neon_light {
     "model": {
@@ -275,9 +307,12 @@ BasicItemDefinition("legitimoose:rotating_display/factory_builder/stone", model=
 BasicItemDefinition("legitimoose:rotating_display/dream_shift/lamp", shade=True).category("diorama_assets")
 
 # screenshots
-ScreenshotItemDefinition(id="legitimoose:screenshots/legitiawards", size=(27 * 2, 16 * 2)).category("screenshots")
-ScreenshotItemDefinition(id="legitimoose:screenshots/featured_worlds", size=(27 * 2, 16 * 2)).category("screenshots")
-ScreenshotItemDefinition(id="legitimoose:screenshots/lobby", size=(27 * 2, 16 * 2)).category("screenshots")
-ScreenshotItemDefinition(id="legitimoose:screenshots/code_server", size=(27 * 2, 16 * 2)).category("screenshots")
+purple_border = ScreenshotItemDefinition(id="legitimoose:screenshots/purple_border", size=(56.025 + 2, 34 + 2)).category("screenshots")
+shadow = ScreenshotItemDefinition(id="legitimoose:screenshots/shadow", size=(27 * 2, 16 * 2)).category("screenshots")
+ScreenshotItemDefinition(id="legitimoose:screenshots/legitiawards", size=(27 * 2, 16 * 2), layers=[shadow, purple_border]).category("screenshots")
+ScreenshotItemDefinition(id="legitimoose:screenshots/featured_worlds", size=(27 * 2, 16 * 2), layers=[shadow, purple_border]).category("screenshots")
+ScreenshotItemDefinition(id="legitimoose:screenshots/lobby", size=(27 * 2, 16 * 2), layers=[shadow, purple_border]).category("screenshots")
+ScreenshotItemDefinition(id="legitimoose:screenshots/code_server", size=(27 * 2, 16 * 2), layers=[purple_border]).category("screenshots")
+ScreenshotItemDefinition(id="legitimoose:screenshots/doomed_to_fail", size=(27 * 2, 16 * 2), layers=[shadow, purple_border]).category("screenshots")
 
 build_model_chest()
