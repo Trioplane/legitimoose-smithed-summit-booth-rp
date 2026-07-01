@@ -1,0 +1,60 @@
+font legitimoose:icons {
+    "providers": [
+        {
+            "type": "bitmap",
+            "file": "legitimoose:font/moose_icon.png",
+            "height": 9,
+            "ascent": 8,
+            "chars": [
+                "\ue000"
+            ]
+        },
+        {
+            "type": "bitmap",
+            "file": "legitimoose:font/mouse_button_2_indicator.png",
+            "height": 9,
+            "ascent": 8,
+            "chars": [
+                "\ue001"
+            ]
+        }
+    ]
+}
+
+font legitimoose:buttons {
+    "providers": [
+        {
+            "type": "bitmap",
+            "file": "legitimoose:font/open_vscode_button.png",
+            "height": 32,
+            "ascent": 16,
+            "chars": [
+                "\ue000\ue001\ue002\ue003\ue004"
+            ]
+        },
+        {
+            "type": "bitmap",
+            "file": "legitimoose:font/world_browser_button.png",
+            "height": 32,
+            "ascent": 16,
+            "chars": [
+                "\ue005\ue006\ue007\ue008\ue009"
+            ]
+        },
+        {
+            "type": "bitmap",
+            "file": "legitimoose:font/open_youtube_button.png",
+            "height": 32,
+            "ascent": 16,
+            "chars": [
+                "\ue00a\ue00b\ue00c\ue00d\ue00e"
+            ]
+        },
+        {
+            "type": "space",
+            "advances": {
+                "-": -1
+            }
+        }
+    ]
+}

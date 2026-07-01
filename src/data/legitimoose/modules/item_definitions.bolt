@@ -135,7 +135,7 @@ class BasicItemDefinition:
 
         return self
 
-class ScreenshotItemDefinition:
+class FlatItemDefinition:
     def __init__(self, id: str, size: tuple[int, int], texture = None, layers = None):
         _texture = texture
         if texture is None:
@@ -171,8 +171,8 @@ class ScreenshotItemDefinition:
 
         for i in range(0, len(layers)):
             current_layer = layers[i]
-            if not isinstance(current_layer, ScreenshotItemDefinition):
-                raise TypeError(f"Expected layer {i} on {self.full_id} to be a ScreenshotItemDefinition")
+            if not isinstance(current_layer, FlatItemDefinition):
+                raise TypeError(f"Expected layer {i} on {self.full_id} to be a FlatItemDefinition")
 
             self.composite_stack.append({
                 "type": "minecraft:model",
@@ -256,7 +256,6 @@ BasicItemDefinition("legitimoose:keyboard").category("props")
 BasicItemDefinition("legitimoose:mouse").category("props")
 BasicItemDefinition("legitimoose:wire").category("props")
 BasicItemDefinition("legitimoose:amethyst_reef").category("props")
-BasicItemDefinition("legitimoose:golden_reef").category("props")
 BasicItemDefinition("legitimoose:legitimoose_wordmark").category("props")
 BasicItemDefinition("legitimoose:legitimoose_wordmark_moose_only").category("props")
 BasicItemDefinition("legitimoose:legitimoose_wordmark_com_only").category("props")
@@ -277,6 +276,7 @@ BasicItemDefinition("legitimoose:hall_of_jame/ponder", transformation={"scale": 
 BasicItemDefinition("legitimoose:hall_of_jame/mass_failure", transformation={"scale": [3,3,1], "translation": [-1, -1, 0]}).category("props")
 BasicItemDefinition("legitimoose:super_soaker_base").category("props")
 BasicItemDefinition("legitimoose:super_soaker_top").category("props")
+BasicItemDefinition("legitimoose:legitiflag").category("props")
 
 # stickers
 BasicItemDefinition("legitimoose:reef_sticker").category("collectibles")
@@ -307,12 +307,13 @@ BasicItemDefinition("legitimoose:rotating_display/factory_builder/stone", model=
 BasicItemDefinition("legitimoose:rotating_display/dream_shift/lamp", shade=True).category("diorama_assets")
 
 # screenshots
-purple_border = ScreenshotItemDefinition(id="legitimoose:screenshots/purple_border", size=(56.025 + 2, 34 + 2)).category("screenshots")
-shadow = ScreenshotItemDefinition(id="legitimoose:screenshots/shadow", size=(27 * 2, 16 * 2)).category("screenshots")
-ScreenshotItemDefinition(id="legitimoose:screenshots/legitiawards", size=(27 * 2, 16 * 2), layers=[shadow, purple_border]).category("screenshots")
-ScreenshotItemDefinition(id="legitimoose:screenshots/featured_worlds", size=(27 * 2, 16 * 2), layers=[shadow, purple_border]).category("screenshots")
-ScreenshotItemDefinition(id="legitimoose:screenshots/lobby", size=(27 * 2, 16 * 2), layers=[shadow, purple_border]).category("screenshots")
-ScreenshotItemDefinition(id="legitimoose:screenshots/code_server", size=(27 * 2, 16 * 2), layers=[purple_border]).category("screenshots")
-ScreenshotItemDefinition(id="legitimoose:screenshots/doomed_to_fail", size=(27 * 2, 16 * 2), layers=[shadow, purple_border]).category("screenshots")
+purple_border = FlatItemDefinition(id="legitimoose:screenshots/purple_border", size=(56.025 + 2, 34 + 2)).category("screenshots")
+shadow = FlatItemDefinition(id="legitimoose:screenshots/shadow", size=(27 * 2, 16 * 2)).category("screenshots")
+FlatItemDefinition(id="legitimoose:screenshots/legitiawards", size=(27 * 2, 16 * 2), layers=[shadow, purple_border]).category("screenshots")
+FlatItemDefinition(id="legitimoose:screenshots/featured_worlds", size=(27 * 2, 16 * 2), layers=[shadow, purple_border]).category("screenshots")
+FlatItemDefinition(id="legitimoose:screenshots/lobby", size=(27 * 2, 16 * 2), layers=[shadow, purple_border]).category("screenshots")
+FlatItemDefinition(id="legitimoose:screenshots/code_server", size=(27 * 2, 16 * 2), layers=[purple_border]).category("screenshots")
+FlatItemDefinition(id="legitimoose:screenshots/doomed_to_fail", size=(27 * 2, 16 * 2), layers=[shadow, purple_border]).category("screenshots")
+FlatItemDefinition(id="legitimoose:screenshots/jam_screenie", size=(27 * 2, 16 * 2), layers=[shadow, purple_border]).category("screenshots")
 
 build_model_chest()
